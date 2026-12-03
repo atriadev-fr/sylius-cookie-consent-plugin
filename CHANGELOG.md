@@ -6,6 +6,12 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Fixed
+
+- The titles of the banner and of the preferences are paragraphs instead of `h2` headings. The banner is rendered at
+  the top of the page, so its headings came before the main heading of every page and broke its outline, which SEO
+  audits report.
+
 ## [0.1.1] - 2026-11-05
 
 ### Fixed
