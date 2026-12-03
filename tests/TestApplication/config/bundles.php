@@ -12,5 +12,6 @@
 declare(strict_types=1);
 
 return [
+    FlorentinGarnier\CookieConsentBundle\FlorentinGarnierCookieConsentBundle::class => ['all' => true],
     Atriadev\SyliusCookieConsentPlugin\AtriadevSyliusCookieConsentPlugin::class => ['all' => true],
 ];
