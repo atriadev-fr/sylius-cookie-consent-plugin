@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,10 +11,10 @@
 
 declare(strict_types=1);
 
-namespace Atriametal\SyliusCookieConsentPlugin\DependencyInjection;
+namespace Atriadev\SyliusCookieConsentPlugin\DependencyInjection;
 
-use Atriametal\SyliusCookieConsentPlugin\Channel\SyliusChannelCodeProvider;
-use Atriametal\SyliusCookieConsentPlugin\Entity\ConsentRecord;
+use Atriadev\SyliusCookieConsentPlugin\Channel\SyliusChannelCodeProvider;
+use Atriadev\SyliusCookieConsentPlugin\Entity\ConsentRecord;
 use Sylius\Bundle\CoreBundle\SyliusCoreBundle;
 use Symfony\Component\Config\FileLocator;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -25,7 +25,7 @@ use Symfony\Component\DependencyInjection\Loader\PhpFileLoader;
 /**
  * The consent is configured under florentin_garnier_cookie_consent, the key of the bundle.
  */
-final class AtriametalSyliusCookieConsentExtension extends Extension implements PrependExtensionInterface
+final class AtriadevSyliusCookieConsentExtension extends Extension implements PrependExtensionInterface
 {
     private const TEMPLATES = '@FlorentinGarnierCookieConsent/';
 
@@ -54,24 +54,24 @@ final class AtriametalSyliusCookieConsentExtension extends Extension implements 
             'channel_code_provider' => SyliusChannelCodeProvider::class,
         ]);
 
-        $container->prependExtensionConfig('doctrine', ['orm' => ['mappings' => ['AtriametalSyliusCookieConsentPlugin' => [
+        $container->prependExtensionConfig('doctrine', ['orm' => ['mappings' => ['AtriadevSyliusCookieConsentPlugin' => [
             'type' => 'xml',
             'dir' => $pluginDirectory . '/config/doctrine',
-            'prefix' => 'Atriametal\SyliusCookieConsentPlugin\Entity',
+            'prefix' => 'Atriadev\SyliusCookieConsentPlugin\Entity',
             'is_bundle' => false,
         ]]]]);
         $container->prependExtensionConfig('doctrine_migrations', ['migrations_paths' => [
-            'Atriametal\SyliusCookieConsentPlugin\Migrations' => $pluginDirectory . '/migrations',
+            'Atriadev\SyliusCookieConsentPlugin\Migrations' => $pluginDirectory . '/migrations',
         ]]);
-        $container->prependExtensionConfig('sylius_resource', ['resources' => ['atriametal_cookie_consent.consent_record' => [
+        $container->prependExtensionConfig('sylius_resource', ['resources' => ['atriadev_cookie_consent.consent_record' => [
             'classes' => ['model' => ConsentRecord::class],
         ]]]);
-        $container->prependExtensionConfig('sylius_grid', ['grids' => ['atriametal_cookie_consent_admin_consent_record' => self::grid()]]);
+        $container->prependExtensionConfig('sylius_grid', ['grids' => ['atriadev_cookie_consent_admin_consent_record' => self::grid()]]);
 
         if ((int) SyliusCoreBundle::MAJOR_VERSION >= 2) {
             $hooks = [];
             foreach (self::BLOCKS as $block => [, $hook]) {
-                $hooks[$hook]['atriametal_cookie_consent_' . $block] = ['template' => self::TEMPLATES . $block . '.html.twig', 'priority' => 1000];
+                $hooks[$hook]['atriadev_cookie_consent_' . $block] = ['template' => self::TEMPLATES . $block . '.html.twig', 'priority' => 1000];
             }
             $container->prependExtensionConfig('sylius_twig_hooks', ['hooks' => $hooks]);
 
@@ -80,7 +80,7 @@ final class AtriametalSyliusCookieConsentExtension extends Extension implements 
 
         $events = [];
         foreach (self::BLOCKS as $block => [$event]) {
-            $events[$event]['blocks']['atriametal_cookie_consent_' . $block] = ['template' => self::TEMPLATES . $block . '.html.twig', 'priority' => 1000];
+            $events[$event]['blocks']['atriadev_cookie_consent_' . $block] = ['template' => self::TEMPLATES . $block . '.html.twig', 'priority' => 1000];
         }
         $container->prependExtensionConfig('sylius_ui', ['events' => $events]);
     }
@@ -91,20 +91,20 @@ final class AtriametalSyliusCookieConsentExtension extends Extension implements 
     private static function grid(): array
     {
         return [
-            'driver' => ['name' => 'doctrine/orm', 'options' => ['class' => '%atriametal_cookie_consent.model.consent_record.class%']],
+            'driver' => ['name' => 'doctrine/orm', 'options' => ['class' => '%atriadev_cookie_consent.model.consent_record.class%']],
             'sorting' => ['createdAt' => 'desc'],
             'fields' => [
-                'createdAt' => ['type' => 'datetime', 'label' => 'atriametal_cookie_consent.ui.date', 'sortable' => null, 'options' => ['format' => 'Y-m-d H:i:s']],
-                'consentId' => ['type' => 'string', 'label' => 'atriametal_cookie_consent.ui.consent_id_column'],
-                'categories' => ['type' => 'twig', 'label' => 'atriametal_cookie_consent.ui.granted_categories', 'options' => [
-                    'template' => '@AtriametalSyliusCookieConsentPlugin/admin/grid/categories.html.twig',
+                'createdAt' => ['type' => 'datetime', 'label' => 'atriadev_cookie_consent.ui.date', 'sortable' => null, 'options' => ['format' => 'Y-m-d H:i:s']],
+                'consentId' => ['type' => 'string', 'label' => 'atriadev_cookie_consent.ui.consent_id_column'],
+                'categories' => ['type' => 'twig', 'label' => 'atriadev_cookie_consent.ui.granted_categories', 'options' => [
+                    'template' => '@AtriadevSyliusCookieConsentPlugin/admin/grid/categories.html.twig',
                 ]],
-                'policyVersion' => ['type' => 'string', 'label' => 'atriametal_cookie_consent.ui.policy_version'],
+                'policyVersion' => ['type' => 'string', 'label' => 'atriadev_cookie_consent.ui.policy_version'],
                 'channelCode' => ['type' => 'string', 'label' => 'sylius.ui.channel'],
             ],
             'filters' => [
-                'consentId' => ['type' => 'string', 'label' => 'atriametal_cookie_consent.ui.consent_id_column', 'options' => ['type' => 'equal']],
-                'createdAt' => ['type' => 'date', 'label' => 'atriametal_cookie_consent.ui.date'],
+                'consentId' => ['type' => 'string', 'label' => 'atriadev_cookie_consent.ui.consent_id_column', 'options' => ['type' => 'equal']],
+                'createdAt' => ['type' => 'date', 'label' => 'atriadev_cookie_consent.ui.date'],
             ],
         ];
     }

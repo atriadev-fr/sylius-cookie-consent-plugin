@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,8 +11,8 @@
 
 declare(strict_types=1);
 
-use Atriametal\SyliusCookieConsentPlugin\Channel\SyliusChannelCodeProvider;
-use Atriametal\SyliusCookieConsentPlugin\Menu\AdminMenuListener;
+use Atriadev\SyliusCookieConsentPlugin\Channel\SyliusChannelCodeProvider;
+use Atriadev\SyliusCookieConsentPlugin\Menu\AdminMenuListener;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
 

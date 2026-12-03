@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,31 +11,31 @@
 
 declare(strict_types=1);
 
-namespace Tests\Atriametal\SyliusCookieConsentPlugin\Unit\DependencyInjection;
+namespace Tests\Atriadev\SyliusCookieConsentPlugin\Unit\DependencyInjection;
 
-use Atriametal\SyliusCookieConsentPlugin\Channel\SyliusChannelCodeProvider;
-use Atriametal\SyliusCookieConsentPlugin\DependencyInjection\AtriametalSyliusCookieConsentExtension;
-use Atriametal\SyliusCookieConsentPlugin\Entity\ConsentRecord;
-use Atriametal\SyliusCookieConsentPlugin\Menu\AdminMenuListener;
+use Atriadev\SyliusCookieConsentPlugin\Channel\SyliusChannelCodeProvider;
+use Atriadev\SyliusCookieConsentPlugin\DependencyInjection\AtriadevSyliusCookieConsentExtension;
+use Atriadev\SyliusCookieConsentPlugin\Entity\ConsentRecord;
+use Atriadev\SyliusCookieConsentPlugin\Menu\AdminMenuListener;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\SyliusCoreBundle;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
-#[CoversClass(AtriametalSyliusCookieConsentExtension::class)]
-final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
+#[CoversClass(AtriadevSyliusCookieConsentExtension::class)]
+final class AtriadevSyliusCookieConsentExtensionTest extends TestCase
 {
     private const TEMPLATES = [
-        'atriametal_cookie_consent_stylesheets' => '@FlorentinGarnierCookieConsent/stylesheets.html.twig',
-        'atriametal_cookie_consent_banner' => '@FlorentinGarnierCookieConsent/banner.html.twig',
-        'atriametal_cookie_consent_javascripts' => '@FlorentinGarnierCookieConsent/javascripts.html.twig',
+        'atriadev_cookie_consent_stylesheets' => '@FlorentinGarnierCookieConsent/stylesheets.html.twig',
+        'atriadev_cookie_consent_banner' => '@FlorentinGarnierCookieConsent/banner.html.twig',
+        'atriadev_cookie_consent_javascripts' => '@FlorentinGarnierCookieConsent/javascripts.html.twig',
     ];
 
     public function testItLoadsTheServicesOfTheShop(): void
     {
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusCookieConsentExtension())->load([], $container);
+        (new AtriadevSyliusCookieConsentExtension())->load([], $container);
 
         self::assertTrue($container->hasDefinition(SyliusChannelCodeProvider::class));
         self::assertTrue($container->hasDefinition(AdminMenuListener::class));
@@ -53,12 +53,12 @@ final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
     {
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusCookieConsentExtension())->prepend($container);
+        (new AtriadevSyliusCookieConsentExtension())->prepend($container);
 
-        self::assertIsArray(self::get($container->getExtensionConfig('sylius_resource'), 0, 'resources', 'atriametal_cookie_consent.consent_record'));
-        self::assertIsArray(self::get($container->getExtensionConfig('sylius_grid'), 0, 'grids', 'atriametal_cookie_consent_admin_consent_record'));
-        self::assertDirectoryExists(self::stringAt($container->getExtensionConfig('doctrine'), 0, 'orm', 'mappings', 'AtriametalSyliusCookieConsentPlugin', 'dir'));
-        self::assertDirectoryExists(self::stringAt($container->getExtensionConfig('doctrine_migrations'), 0, 'migrations_paths', 'Atriametal\SyliusCookieConsentPlugin\Migrations'));
+        self::assertIsArray(self::get($container->getExtensionConfig('sylius_resource'), 0, 'resources', 'atriadev_cookie_consent.consent_record'));
+        self::assertIsArray(self::get($container->getExtensionConfig('sylius_grid'), 0, 'grids', 'atriadev_cookie_consent_admin_consent_record'));
+        self::assertDirectoryExists(self::stringAt($container->getExtensionConfig('doctrine'), 0, 'orm', 'mappings', 'AtriadevSyliusCookieConsentPlugin', 'dir'));
+        self::assertDirectoryExists(self::stringAt($container->getExtensionConfig('doctrine_migrations'), 0, 'migrations_paths', 'Atriadev\SyliusCookieConsentPlugin\Migrations'));
     }
 
     public function testItRendersTheBannerInTheLayoutTemplateEventsOfTheShop(): void
@@ -90,13 +90,13 @@ final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
     }
 
     /**
-     * @return array<array<string, mixed>>
+     * @return array<mixed> the configurations prepended for the extension, typed differently across Symfony versions
      */
     private static function prepended(string $extension): array
     {
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusCookieConsentExtension())->prepend($container);
+        (new AtriadevSyliusCookieConsentExtension())->prepend($container);
 
         return $container->getExtensionConfig($extension);
     }

@@ -14,7 +14,7 @@ florentin_garnier_cookie_consent:
         analytics:
             description: Savoir quelles pages sont consultées, pour améliorer la boutique.
 
-atriametal_cookie_consent:
+atriadev_cookie_consent:
     ui:
         consent_records: Consentements cookies
         consent_records_subheader: Preuve des choix des visiteurs

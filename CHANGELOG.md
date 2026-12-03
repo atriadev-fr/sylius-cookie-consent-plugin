@@ -14,28 +14,47 @@ All notable changes to this project are documented in this file. The format is b
   [florentingarnier/cookie-consent-bundle](https://github.com/FlorentinGarnier/cookie-consent-bundle), which work
   without Sylius. The plugin keeps what is specific to Sylius: the template events and Twig hooks of the shop, the
   channel of each record, the records in the admin and the texts worded for a shop.
-- The records keep their table, `atriametal_cookie_consent_record`, and its columns: no migration is needed.
+- The records keep their table, `atriadev_cookie_consent_record`, and its columns: no migration is needed.
 
-### Upgrading from 0.1
+### Upgrading from 0.2
 
 - Enable `FlorentinGarnier\CookieConsentBundle\FlorentinGarnierCookieConsentBundle` before the plugin in your
   `config/bundles.php`, if you do not use Symfony Flex.
-- Rename the configuration key `atriametal_sylius_cookie_consent` to `florentin_garnier_cookie_consent`, and the file
+- Rename the configuration key `atriadev_sylius_cookie_consent` to `florentin_garnier_cookie_consent`, and the file
   holding it. Its options are unchanged.
 - Rename the translation keys of the banner, the preferences, the categories and the placeholders from
-  `atriametal_cookie_consent.*` to `florentin_garnier_cookie_consent.*` where you override them. The texts of the
-  admin keep their `atriametal_cookie_consent.ui.*` keys.
-- Replace `@AtriametalSyliusCookieConsentPlugin/shop/<template>` with `@FlorentinGarnierCookieConsent/<template>`,
+  `atriadev_cookie_consent.*` to `florentin_garnier_cookie_consent.*` where you override them. The texts of the
+  admin keep their `atriadev_cookie_consent.ui.*` keys.
+- Replace `@AtriadevSyliusCookieConsentPlugin/shop/<template>` with `@FlorentinGarnierCookieConsent/<template>`,
   for instance in the include of the preferences link of your footer.
 - Run `bin/console assets:install`: the script and the style sheet are now served from
   `bundles/florentingarniercookieconsent/`. Update the path where your theme loads them itself.
 - The route receiving the choices is renamed `florentin_garnier_cookie_consent_save`; its path, `/cookie-consent`, is
-  unchanged. The import of `@AtriametalSyliusCookieConsentPlugin/config/routes/shop.php` keeps working.
-- The PHP classes moved: `Atriametal\SyliusCookieConsentPlugin\Consent\*` to `FlorentinGarnier\CookieConsent\*`,
+  unchanged. The import of `@AtriadevSyliusCookieConsentPlugin/config/routes/shop.php` keeps working.
+- The PHP classes moved: `Atriadev\SyliusCookieConsentPlugin\Consent\*` to `FlorentinGarnier\CookieConsent\*`,
   and the controller, the command and the Twig extension to `FlorentinGarnier\CookieConsentBundle\*`.
   `ConsentRecordInterface` and `ConsentRecordRepository` are removed: the entity extends
   `FlorentinGarnier\CookieConsent\ConsentRecord`, and `FlorentinGarnier\CookieConsent\ConsentRecordRepositoryInterface`
   records and purges the consents.
+
+## [0.2.0] - 2026-12-03
+
+### Changed
+
+- The plugin moves to Atriadev: the package is now `atriadev/sylius-cookie-consent-plugin`, and its namespace
+  `Atriadev\SyliusCookieConsentPlugin`. Replace `atriametal/sylius-cookie-consent-plugin` in your `composer.json`,
+  and `Atriametal\SyliusCookieConsentPlugin\AtriametalSyliusCookieConsentPlugin` with
+  `Atriadev\SyliusCookieConsentPlugin\AtriadevSyliusCookieConsentPlugin` in `config/bundles.php`.
+- Everything named after Atriametal is renamed after Atriadev: the configuration key `atriadev_sylius_cookie_consent`,
+  the routes `atriadev_cookie_consent_*` (and the resources of the routes to import,
+  `@AtriadevSyliusCookieConsentPlugin/config/routes/*.php`), the template namespace `@AtriadevSyliusCookieConsentPlugin`,
+  the translation keys `atriadev_cookie_consent.*`, and the public assets, installed in
+  `bundles/atriadevsyliuscookieconsentplugin`. Rename them where your project overrides or uses them.
+- The table of the records is renamed `atriadev_cookie_consent_record` by the migration `Version20261203000000`,
+  which keeps the records. Run `bin/console doctrine:migrations:migrate`, then forget the former migration:
+  `bin/console doctrine:migrations:version 'Atriametal\SyliusCookieConsentPlugin\Migrations\Version20261020000000' --delete`.
+- The cookie keeps its name: the visitors are not asked again.
+- Requires `doctrine/dbal` 3.6 or later.
 
 ## [0.1.2] - 2026-12-03
 
@@ -68,7 +87,8 @@ All notable changes to this project are documented in this file. The format is b
 - Translations in English, French and German.
 - Support of Sylius 1.14 and 2.x.
 
-[Unreleased]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.2...HEAD
-[0.1.2]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/atriametal/sylius-cookie-consent-plugin/releases/tag/v0.1.0
+[Unreleased]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.2...v0.2.0
+[0.1.2]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/releases/tag/v0.1.0

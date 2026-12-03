@@ -14,7 +14,7 @@ florentin_garnier_cookie_consent:
         analytics:
             description: Erfahren, welche Seiten besucht werden, um den Shop zu verbessern.
 
-atriametal_cookie_consent:
+atriadev_cookie_consent:
     ui:
         consent_records: Cookie-Einwilligungen
         consent_records_subheader: Nachweis der Entscheidungen der Besucher

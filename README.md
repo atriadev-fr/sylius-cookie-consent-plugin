@@ -1,6 +1,6 @@
 # Sylius Cookie Consent Plugin
 
-[![CI](https://github.com/atriametal/sylius-cookie-consent-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/atriametal/sylius-cookie-consent-plugin/actions/workflows/ci.yml)
+[![CI](https://github.com/atriadev-fr/sylius-cookie-consent-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/atriadev-fr/sylius-cookie-consent-plugin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Sylius](https://img.shields.io/badge/sylius-1.14%20%7C%202.x-1abb9c.svg)
 
@@ -27,12 +27,16 @@ records in the admin and words the texts for a shop.
 |---------|---------|
 | [florentingarnier/cookie-consent](https://github.com/FlorentinGarnier/cookie-consent) | The consent policy, the cookie and the records, for any PHP application |
 | [florentingarnier/cookie-consent-bundle](https://github.com/FlorentinGarnier/cookie-consent-bundle) | Symfony integration: banner, browser script, Doctrine records, console command |
-| **atriametal/sylius-cookie-consent-plugin** (this one) | Renders the banner in the Sylius shop and lists the records in the admin |
+| **atriadev/sylius-cookie-consent-plugin** (this one) | Renders the banner in the Sylius shop and lists the records in the admin |
 
-## Upgrading from 0.1
+## Upgrading from 0.2
 
-The configuration, the templates, the browser script and the translations moved to the bundle in 0.2.0: follow the
-[CHANGELOG](CHANGELOG.md#upgrading-from-01) to rename them.
+The configuration, the templates, the browser script and the translations moved to the bundle after 0.2.0: follow the
+[CHANGELOG](CHANGELOG.md#upgrading-from-02) to rename them.
+
+## Upgrading from `atriametal/sylius-cookie-consent-plugin`
+
+The plugin moved to Atriadev in 0.2.0: see the [changelog](CHANGELOG.md) for the names to replace in your project.
 
 ## Requirements
 
@@ -47,7 +51,7 @@ The configuration, the templates, the browser script and the translations moved 
 1. Require the plugin:
 
    ```bash
-   composer require atriametal/sylius-cookie-consent-plugin
+   composer require atriadev/sylius-cookie-consent-plugin
    ```
 
 2. If you do not use Symfony Flex, enable the bundle and the plugin, in this order:
@@ -57,7 +61,7 @@ The configuration, the templates, the browser script and the translations moved 
    return [
        // ...
        FlorentinGarnier\CookieConsentBundle\FlorentinGarnierCookieConsentBundle::class => ['all' => true],
-       Atriametal\SyliusCookieConsentPlugin\AtriametalSyliusCookieConsentPlugin::class => ['all' => true],
+       Atriadev\SyliusCookieConsentPlugin\AtriadevSyliusCookieConsentPlugin::class => ['all' => true],
    ];
    ```
 
@@ -65,12 +69,12 @@ The configuration, the templates, the browser script and the translations moved 
    under the admin prefix:
 
    ```yaml
-   # config/routes/atriametal_sylius_cookie_consent.yaml
-   atriametal_cookie_consent_shop:
-       resource: '@AtriametalSyliusCookieConsentPlugin/config/routes/shop.php'
+   # config/routes/atriadev_sylius_cookie_consent.yaml
+   atriadev_cookie_consent_shop:
+       resource: '@AtriadevSyliusCookieConsentPlugin/config/routes/shop.php'
 
-   atriametal_cookie_consent_admin:
-       resource: '@AtriametalSyliusCookieConsentPlugin/config/routes/admin.php'
+   atriadev_cookie_consent_admin:
+       resource: '@AtriadevSyliusCookieConsentPlugin/config/routes/admin.php'
        prefix: '/%sylius_admin.path_name%'
    ```
 
@@ -103,8 +107,8 @@ The banner, the style sheet and the script are rendered by the layout template e
 | `@FlorentinGarnierCookieConsent/banner.html.twig` | `sylius.shop.layout.before_body` | `sylius_shop.base.header` |
 | `@FlorentinGarnierCookieConsent/javascripts.html.twig` | `sylius.shop.layout.javascripts` | `sylius_shop.base#javascripts` |
 
-The blocks are named `atriametal_cookie_consent_stylesheets`, `atriametal_cookie_consent_banner` and
-`atriametal_cookie_consent_javascripts`.
+The blocks are named `atriadev_cookie_consent_stylesheets`, `atriadev_cookie_consent_banner` and
+`atriadev_cookie_consent_javascripts`.
 
 ## Configuration
 

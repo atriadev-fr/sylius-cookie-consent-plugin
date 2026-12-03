@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Atriametal\SyliusCookieConsentPlugin\Integration;
+namespace Tests\Atriadev\SyliusCookieConsentPlugin\Integration;
 
-use Atriametal\SyliusCookieConsentPlugin\Entity\ConsentRecord;
+use Atriadev\SyliusCookieConsentPlugin\Entity\ConsentRecord;
 use Doctrine\ORM\EntityManagerInterface;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
