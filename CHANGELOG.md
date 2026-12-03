@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-03
+
 ### Changed
 
 - The plugin is split into three packages, like the spam protection: the consent policy, the cookie and the records
@@ -87,7 +89,8 @@ All notable changes to this project are documented in this file. The format is b
 - Translations in English, French and German.
 - Support of Sylius 1.14 and 2.x.
 
-[Unreleased]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.2...v0.2.0
 [0.1.2]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.0...v0.1.1
