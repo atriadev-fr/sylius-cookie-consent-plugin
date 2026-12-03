@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,7 +11,7 @@
 
 declare(strict_types=1);
 
-namespace Atriametal\SyliusCookieConsentPlugin\DependencyInjection;
+namespace Atriadev\SyliusCookieConsentPlugin\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\ArrayNodeDefinition;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
@@ -39,7 +39,7 @@ final class Configuration implements ConfigurationInterface
 
     public function getConfigTreeBuilder(): TreeBuilder
     {
-        $treeBuilder = new TreeBuilder('atriametal_sylius_cookie_consent');
+        $treeBuilder = new TreeBuilder('atriadev_sylius_cookie_consent');
         $rootNode = $treeBuilder->getRootNode();
 
         $rootNode
@@ -107,7 +107,7 @@ final class Configuration implements ConfigurationInterface
         $node = (new TreeBuilder('categories'))->getRootNode();
 
         $node
-            ->info('Replaces the default categories. Their labels and descriptions are translated from atriametal_cookie_consent.categories.<name>.')
+            ->info('Replaces the default categories. Their labels and descriptions are translated from atriadev_cookie_consent.categories.<name>.')
             ->useAttributeAsKey('name')
             ->performNoDeepMerging()
             ->requiresAtLeastOneElement()

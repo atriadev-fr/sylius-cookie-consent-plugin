@@ -6,6 +6,23 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Changed
+
+- The plugin moves to Atriadev: the package is now `atriadev/sylius-cookie-consent-plugin`, and its namespace
+  `Atriadev\SyliusCookieConsentPlugin`. Replace `atriametal/sylius-cookie-consent-plugin` in your `composer.json`,
+  and `Atriametal\SyliusCookieConsentPlugin\AtriametalSyliusCookieConsentPlugin` with
+  `Atriadev\SyliusCookieConsentPlugin\AtriadevSyliusCookieConsentPlugin` in `config/bundles.php`.
+- Everything named after Atriametal is renamed after Atriadev: the configuration key `atriadev_sylius_cookie_consent`,
+  the routes `atriadev_cookie_consent_*` (and the resources of the routes to import,
+  `@AtriadevSyliusCookieConsentPlugin/config/routes/*.php`), the template namespace `@AtriadevSyliusCookieConsentPlugin`,
+  the translation keys `atriadev_cookie_consent.*`, and the public assets, installed in
+  `bundles/atriadevsyliuscookieconsentplugin`. Rename them where your project overrides or uses them.
+- The table of the records is renamed `atriadev_cookie_consent_record` by the migration `Version20261203000000`,
+  which keeps the records. Run `bin/console doctrine:migrations:migrate`, then forget the former migration:
+  `bin/console doctrine:migrations:version 'Atriametal\SyliusCookieConsentPlugin\Migrations\Version20261020000000' --delete`.
+- The cookie keeps its name: the visitors are not asked again.
+- Requires `doctrine/dbal` 3.6 or later.
+
 ## [0.1.2] - 2026-12-03
 
 ### Fixed
@@ -37,7 +54,7 @@ All notable changes to this project are documented in this file. The format is b
 - Translations in English, French and German.
 - Support of Sylius 1.14 and 2.x.
 
-[Unreleased]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.2...HEAD
-[0.1.2]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.1...v0.1.2
-[0.1.1]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.0...v0.1.1
-[0.1.0]: https://github.com/atriametal/sylius-cookie-consent-plugin/releases/tag/v0.1.0
+[Unreleased]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.1...v0.1.2
+[0.1.1]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/compare/v0.1.0...v0.1.1
+[0.1.0]: https://github.com/atriadev-fr/sylius-cookie-consent-plugin/releases/tag/v0.1.0

@@ -2,10 +2,10 @@
 <doctrine-mapping xmlns="http://doctrine-project.org/schemas/orm/doctrine-mapping"
                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
                   xsi:schemaLocation="http://doctrine-project.org/schemas/orm/doctrine-mapping https://www.doctrine-project.org/schemas/orm/doctrine-mapping.xsd">
-    <mapped-superclass name="Atriametal\SyliusCookieConsentPlugin\Entity\ConsentRecord" table="atriametal_cookie_consent_record">
+    <mapped-superclass name="Atriadev\SyliusCookieConsentPlugin\Entity\ConsentRecord" table="atriadev_cookie_consent_record">
         <indexes>
-            <index name="atriametal_cookie_consent_record_consent_id_idx" columns="consent_id"/>
-            <index name="atriametal_cookie_consent_record_created_at_idx" columns="created_at"/>
+            <index name="atriadev_cookie_consent_record_consent_id_idx" columns="consent_id"/>
+            <index name="atriadev_cookie_consent_record_created_at_idx" columns="created_at"/>
         </indexes>
 
         <id name="id" type="integer">
