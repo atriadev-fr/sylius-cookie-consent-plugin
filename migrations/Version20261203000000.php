@@ -43,19 +43,23 @@ final class Version20261203000000 extends AbstractMigration
     {
         $this->skipIf(!$schema->hasTable(self::FORMER_TABLE), 'No table to rename');
 
-        $this->addSql($this->platform->getRenameTableSQL(self::FORMER_TABLE, self::TABLE));
-        foreach (self::INDEXES as $suffix => $column) {
-            $this->addSql($this->platform->getDropIndexSQL(self::FORMER_TABLE . '_' . $suffix, self::TABLE));
-            $this->addSql($this->platform->getCreateIndexSQL(new Index(self::TABLE . '_' . $suffix, [$column]), self::TABLE));
-        }
+        $this->renameTable(self::FORMER_TABLE, self::TABLE);
     }
 
     public function down(Schema $schema): void
     {
-        $this->addSql($this->platform->getRenameTableSQL(self::TABLE, self::FORMER_TABLE));
+        $this->renameTable(self::TABLE, self::FORMER_TABLE);
+    }
+
+    private function renameTable(string $from, string $to): void
+    {
+        // A list of statements on DBAL 3, a single statement on DBAL 4
+        foreach ((array) $this->platform->getRenameTableSQL($from, $to) as $sql) {
+            $this->addSql($sql);
+        }
         foreach (self::INDEXES as $suffix => $column) {
-            $this->addSql($this->platform->getDropIndexSQL(self::TABLE . '_' . $suffix, self::FORMER_TABLE));
-            $this->addSql($this->platform->getCreateIndexSQL(new Index(self::FORMER_TABLE . '_' . $suffix, [$column]), self::FORMER_TABLE));
+            $this->addSql($this->platform->getDropIndexSQL($from . '_' . $suffix, $to));
+            $this->addSql($this->platform->getCreateIndexSQL(new Index($to . '_' . $suffix, [$column]), $to));
         }
     }
 }

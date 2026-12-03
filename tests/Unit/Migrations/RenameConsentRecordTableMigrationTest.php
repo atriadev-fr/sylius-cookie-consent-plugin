@@ -103,7 +103,7 @@ final class RenameConsentRecordTableMigrationTest extends TestCase
         self::fail($class . ' should have been skipped');
     }
 
-    /** @return list<string> */
+    /** @return array<string> */
     private function tableNames(): array
     {
         return $this->connection->createSchemaManager()->listTableNames();

@@ -149,7 +149,7 @@ final class AtriadevSyliusCookieConsentExtensionTest extends TestCase
     }
 
     /**
-     * @return list<mixed> the configurations prepended for the extension, typed by Symfony 8.2 as list<mixed>
+     * @return array<mixed> the configurations prepended for the extension, typed differently across Symfony versions
      */
     private static function prepended(string $extension): array
     {
