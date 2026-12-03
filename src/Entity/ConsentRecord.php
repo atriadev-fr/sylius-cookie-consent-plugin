@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Atriametal\SyliusCookieConsentPlugin\Entity;
+namespace Atriadev\SyliusCookieConsentPlugin\Entity;
 
-use Atriametal\SyliusCookieConsentPlugin\Consent\Consent;
+use Atriadev\SyliusCookieConsentPlugin\Consent\Consent;
 
 /**
  * The proof of a choice of a visitor. It holds no personal data: neither the IP address nor the customer.

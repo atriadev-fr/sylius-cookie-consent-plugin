@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,11 +11,11 @@
 
 declare(strict_types=1);
 
-namespace Atriametal\SyliusCookieConsentPlugin\Twig;
+namespace Atriadev\SyliusCookieConsentPlugin\Twig;
 
-use Atriametal\SyliusCookieConsentPlugin\Consent\Category;
-use Atriametal\SyliusCookieConsentPlugin\Consent\ConsentCookie;
-use Atriametal\SyliusCookieConsentPlugin\Consent\ConsentPolicy;
+use Atriadev\SyliusCookieConsentPlugin\Consent\Category;
+use Atriadev\SyliusCookieConsentPlugin\Consent\ConsentCookie;
+use Atriadev\SyliusCookieConsentPlugin\Consent\ConsentPolicy;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Twig\Extension\AbstractExtension;
@@ -72,7 +72,7 @@ final class CookieConsentExtension extends AbstractExtension
     public function clientConfig(): array
     {
         return [
-            'endpoint' => $this->urlGenerator->generate('atriametal_cookie_consent_shop_save'),
+            'endpoint' => $this->urlGenerator->generate('atriadev_cookie_consent_shop_save'),
             'cookie' => ['name' => $this->cookie->name(), 'domain' => $this->cookie->domain()],
             'version' => $this->policy->version,
             'categories' => array_map(

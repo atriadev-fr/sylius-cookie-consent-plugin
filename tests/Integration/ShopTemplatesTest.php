@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,9 +11,9 @@
 
 declare(strict_types=1);
 
-namespace Tests\Atriametal\SyliusCookieConsentPlugin\Integration;
+namespace Tests\Atriadev\SyliusCookieConsentPlugin\Integration;
 
-use Atriametal\SyliusCookieConsentPlugin\Twig\CookieConsentExtension;
+use Atriadev\SyliusCookieConsentPlugin\Twig\CookieConsentExtension;
 use PHPUnit\Framework\Attributes\CoversClass;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\HttpFoundation\Request;
@@ -119,7 +119,7 @@ final class ShopTemplatesTest extends KernelTestCase
      */
     private static function render(string $template, array $cookies = []): string
     {
-        return self::renderTemplate(\sprintf("{{ include('@AtriametalSyliusCookieConsentPlugin/shop/%s.html.twig') }}", $template), $cookies);
+        return self::renderTemplate(\sprintf("{{ include('@AtriadevSyliusCookieConsentPlugin/shop/%s.html.twig') }}", $template), $cookies);
     }
 
     /**

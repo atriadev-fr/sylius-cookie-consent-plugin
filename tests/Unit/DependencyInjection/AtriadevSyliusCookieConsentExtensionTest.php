@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,31 +11,31 @@
 
 declare(strict_types=1);
 
-namespace Tests\Atriametal\SyliusCookieConsentPlugin\Unit\DependencyInjection;
+namespace Tests\Atriadev\SyliusCookieConsentPlugin\Unit\DependencyInjection;
 
-use Atriametal\SyliusCookieConsentPlugin\DependencyInjection\AtriametalSyliusCookieConsentExtension;
-use Atriametal\SyliusCookieConsentPlugin\DependencyInjection\Configuration;
+use Atriadev\SyliusCookieConsentPlugin\DependencyInjection\AtriadevSyliusCookieConsentExtension;
+use Atriadev\SyliusCookieConsentPlugin\DependencyInjection\Configuration;
 use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 use Sylius\Bundle\CoreBundle\SyliusCoreBundle;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 
-#[CoversClass(AtriametalSyliusCookieConsentExtension::class)]
+#[CoversClass(AtriadevSyliusCookieConsentExtension::class)]
 #[CoversClass(Configuration::class)]
-final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
+final class AtriadevSyliusCookieConsentExtensionTest extends TestCase
 {
     private const TEMPLATES = [
-        'atriametal_cookie_consent_stylesheets' => '@AtriametalSyliusCookieConsentPlugin/shop/stylesheets.html.twig',
-        'atriametal_cookie_consent_banner' => '@AtriametalSyliusCookieConsentPlugin/shop/banner.html.twig',
-        'atriametal_cookie_consent_javascripts' => '@AtriametalSyliusCookieConsentPlugin/shop/javascripts.html.twig',
+        'atriadev_cookie_consent_stylesheets' => '@AtriadevSyliusCookieConsentPlugin/shop/stylesheets.html.twig',
+        'atriadev_cookie_consent_banner' => '@AtriadevSyliusCookieConsentPlugin/shop/banner.html.twig',
+        'atriadev_cookie_consent_javascripts' => '@AtriadevSyliusCookieConsentPlugin/shop/javascripts.html.twig',
     ];
 
     public function testTheDefaultCategoriesAskForEveryUsualPurpose(): void
     {
         $container = self::load([]);
 
-        self::assertSame('1', $container->getParameter('atriametal_cookie_consent.policy_version'));
+        self::assertSame('1', $container->getParameter('atriadev_cookie_consent.policy_version'));
         self::assertSame(
             [
                 'necessary' => ['required' => true, 'services' => [], 'cookies' => []],
@@ -43,10 +43,10 @@ final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
                 'marketing' => ['required' => false, 'services' => [], 'cookies' => []],
                 'media' => ['required' => false, 'services' => [], 'cookies' => []],
             ],
-            $container->getParameter('atriametal_cookie_consent.categories'),
+            $container->getParameter('atriadev_cookie_consent.categories'),
         );
-        self::assertSame(182, $container->getParameter('atriametal_cookie_consent.cookie.lifetime'));
-        self::assertSame([], $container->getParameter('atriametal_cookie_consent.google_consent_mode.signals'));
+        self::assertSame(182, $container->getParameter('atriadev_cookie_consent.cookie.lifetime'));
+        self::assertSame([], $container->getParameter('atriadev_cookie_consent.google_consent_mode.signals'));
     }
 
     public function testTheConfiguredCategoriesReplaceTheDefaultOnes(): void
@@ -60,7 +60,7 @@ final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
                 'necessary' => ['required' => true, 'services' => [], 'cookies' => []],
                 'media' => ['required' => false, 'services' => ['YouTube'], 'cookies' => []],
             ],
-            $container->getParameter('atriametal_cookie_consent.categories'),
+            $container->getParameter('atriadev_cookie_consent.categories'),
         );
     }
 
@@ -70,7 +70,7 @@ final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
 
         self::assertSame(
             ['analytics_storage' => 'analytics', 'ad_storage' => 'marketing', 'ad_user_data' => 'marketing', 'ad_personalization' => 'marketing'],
-            $container->getParameter('atriametal_cookie_consent.google_consent_mode.signals'),
+            $container->getParameter('atriadev_cookie_consent.google_consent_mode.signals'),
         );
     }
 
@@ -100,12 +100,12 @@ final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
     {
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusCookieConsentExtension())->prepend($container);
+        (new AtriadevSyliusCookieConsentExtension())->prepend($container);
 
-        self::assertIsArray(self::get($container->getExtensionConfig('sylius_resource'), 0, 'resources', 'atriametal_cookie_consent.consent_record'));
-        self::assertIsArray(self::get($container->getExtensionConfig('sylius_grid'), 0, 'grids', 'atriametal_cookie_consent_admin_consent_record'));
-        self::assertDirectoryExists(self::stringAt($container->getExtensionConfig('doctrine'), 0, 'orm', 'mappings', 'AtriametalSyliusCookieConsentPlugin', 'dir'));
-        self::assertDirectoryExists(self::stringAt($container->getExtensionConfig('doctrine_migrations'), 0, 'migrations_paths', 'Atriametal\SyliusCookieConsentPlugin\Migrations'));
+        self::assertIsArray(self::get($container->getExtensionConfig('sylius_resource'), 0, 'resources', 'atriadev_cookie_consent.consent_record'));
+        self::assertIsArray(self::get($container->getExtensionConfig('sylius_grid'), 0, 'grids', 'atriadev_cookie_consent_admin_consent_record'));
+        self::assertDirectoryExists(self::stringAt($container->getExtensionConfig('doctrine'), 0, 'orm', 'mappings', 'AtriadevSyliusCookieConsentPlugin', 'dir'));
+        self::assertDirectoryExists(self::stringAt($container->getExtensionConfig('doctrine_migrations'), 0, 'migrations_paths', 'Atriadev\SyliusCookieConsentPlugin\Migrations'));
     }
 
     public function testItRendersTheBannerInTheLayoutTemplateEventsOfTheShop(): void
@@ -143,19 +143,19 @@ final class AtriametalSyliusCookieConsentExtensionTest extends TestCase
     {
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusCookieConsentExtension())->load($configs, $container);
+        (new AtriadevSyliusCookieConsentExtension())->load($configs, $container);
 
         return $container;
     }
 
     /**
-     * @return array<array<string, mixed>>
+     * @return list<mixed> the configurations prepended for the extension, typed by Symfony 8.2 as list<mixed>
      */
     private static function prepended(string $extension): array
     {
         $container = new ContainerBuilder();
 
-        (new AtriametalSyliusCookieConsentExtension())->prepend($container);
+        (new AtriadevSyliusCookieConsentExtension())->prepend($container);
 
         return $container->getExtensionConfig($extension);
     }

@@ -1,6 +1,6 @@
 # Sylius Cookie Consent Plugin
 
-[![CI](https://github.com/atriametal/sylius-cookie-consent-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/atriametal/sylius-cookie-consent-plugin/actions/workflows/ci.yml)
+[![CI](https://github.com/atriadev-fr/sylius-cookie-consent-plugin/actions/workflows/ci.yml/badge.svg)](https://github.com/atriadev-fr/sylius-cookie-consent-plugin/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Sylius](https://img.shields.io/badge/sylius-1.14%20%7C%202.x-1abb9c.svg)
 
@@ -26,12 +26,16 @@ No external service, no build step: one module script and one style sheet, thema
   and later refuses to install them unless your project ignores these advisories, as this plugin does for its CI in
   [composer.json](composer.json). This concerns Sylius, not the plugin.
 
+## Upgrading from `atriametal/sylius-cookie-consent-plugin`
+
+The plugin moved to Atriadev in 0.2.0: see the [changelog](CHANGELOG.md) for the names to replace in your project.
+
 ## Installation
 
 1. Require the plugin:
 
    ```bash
-   composer require atriametal/sylius-cookie-consent-plugin
+   composer require atriadev/sylius-cookie-consent-plugin
    ```
 
 2. If you do not use Symfony Flex, enable the plugin:
@@ -40,19 +44,19 @@ No external service, no build step: one module script and one style sheet, thema
    // config/bundles.php
    return [
        // ...
-       Atriametal\SyliusCookieConsentPlugin\AtriametalSyliusCookieConsentPlugin::class => ['all' => true],
+       Atriadev\SyliusCookieConsentPlugin\AtriadevSyliusCookieConsentPlugin::class => ['all' => true],
    ];
    ```
 
 3. Import the routes. The shop route is outside the locale prefix; the admin route goes under the admin prefix:
 
    ```yaml
-   # config/routes/atriametal_sylius_cookie_consent.yaml
-   atriametal_cookie_consent_shop:
-       resource: '@AtriametalSyliusCookieConsentPlugin/config/routes/shop.php'
+   # config/routes/atriadev_sylius_cookie_consent.yaml
+   atriadev_cookie_consent_shop:
+       resource: '@AtriadevSyliusCookieConsentPlugin/config/routes/shop.php'
 
-   atriametal_cookie_consent_admin:
-       resource: '@AtriametalSyliusCookieConsentPlugin/config/routes/admin.php'
+   atriadev_cookie_consent_admin:
+       resource: '@AtriadevSyliusCookieConsentPlugin/config/routes/admin.php'
        prefix: '/%sylius_admin.path_name%'
    ```
 
@@ -67,7 +71,7 @@ No external service, no build step: one module script and one style sheet, thema
    [Blocking](#blocking-scripts-and-embedded-contents)), and add the preferences link to your footer:
 
    ```twig
-   {{ include('@AtriametalSyliusCookieConsentPlugin/shop/preferences_link.html.twig') }}
+   {{ include('@AtriadevSyliusCookieConsentPlugin/shop/preferences_link.html.twig') }}
    ```
 
 6. Remove the consent records older than the retention period every day, for instance with cron:
@@ -88,8 +92,8 @@ The banner, the style sheet and the script are rendered by the layout template e
 ## Configuration
 
 ```yaml
-# config/packages/atriametal_sylius_cookie_consent.yaml
-atriametal_sylius_cookie_consent:
+# config/packages/atriadev_sylius_cookie_consent.yaml
+atriadev_sylius_cookie_consent:
     # Change it to ask every visitor again, for instance after adding a category or a service
     policy_version: '1'
     cookie:
@@ -120,7 +124,7 @@ atriametal_sylius_cookie_consent:
 ```
 
 The label and the description of each category are translated from
-`atriametal_cookie_consent.categories.<name>.label` and `.description`, in the `messages` domain. The plugin
+`atriadev_cookie_consent.categories.<name>.label` and `.description`, in the `messages` domain. The plugin
 translates the default categories in English, French and German. Override any text in your
 `translations/messages.<locale>.yaml`: the texts of the banner must describe the purposes you actually use.
 

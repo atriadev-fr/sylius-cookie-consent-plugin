@@ -1,9 +1,9 @@
 <?php
 
 /*
- * This file is part of the atriametal/sylius-cookie-consent-plugin package.
+ * This file is part of the atriadev/sylius-cookie-consent-plugin package.
  *
- * (c) Atriametal <contact@kemp.fr>
+ * (c) Atriadev <contact@kemp.fr>
  *
  * For the full copyright and license information, please view the LICENSE
  * file that was distributed with this source code.
@@ -11,12 +11,12 @@
 
 declare(strict_types=1);
 
-use Atriametal\SyliusCookieConsentPlugin\Command\PurgeConsentRecordsCommand;
-use Atriametal\SyliusCookieConsentPlugin\Consent\ConsentCookie;
-use Atriametal\SyliusCookieConsentPlugin\Consent\ConsentPolicy;
-use Atriametal\SyliusCookieConsentPlugin\Controller\SaveConsentAction;
-use Atriametal\SyliusCookieConsentPlugin\Menu\AdminMenuListener;
-use Atriametal\SyliusCookieConsentPlugin\Twig\CookieConsentExtension;
+use Atriadev\SyliusCookieConsentPlugin\Command\PurgeConsentRecordsCommand;
+use Atriadev\SyliusCookieConsentPlugin\Consent\ConsentCookie;
+use Atriadev\SyliusCookieConsentPlugin\Consent\ConsentPolicy;
+use Atriadev\SyliusCookieConsentPlugin\Controller\SaveConsentAction;
+use Atriadev\SyliusCookieConsentPlugin\Menu\AdminMenuListener;
+use Atriadev\SyliusCookieConsentPlugin\Twig\CookieConsentExtension;
 use Symfony\Component\DependencyInjection\Loader\Configurator\ContainerConfigurator;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\param;
 use function Symfony\Component\DependencyInjection\Loader\Configurator\service;
@@ -26,21 +26,21 @@ return static function (ContainerConfigurator $container): void {
 
     $services->set(ConsentPolicy::class)
         ->factory([ConsentPolicy::class, 'fromConfiguration'])
-        ->args([param('atriametal_cookie_consent.policy_version'), param('atriametal_cookie_consent.categories')])
+        ->args([param('atriadev_cookie_consent.policy_version'), param('atriadev_cookie_consent.categories')])
     ;
 
     $services->set(ConsentCookie::class)->args([
         service(ConsentPolicy::class),
-        param('atriametal_cookie_consent.cookie.name'),
-        param('atriametal_cookie_consent.cookie.lifetime'),
-        param('atriametal_cookie_consent.cookie.domain'),
+        param('atriadev_cookie_consent.cookie.name'),
+        param('atriadev_cookie_consent.cookie.lifetime'),
+        param('atriadev_cookie_consent.cookie.domain'),
     ]);
 
     $services->set(SaveConsentAction::class)
         ->args([
             service(ConsentPolicy::class),
             service(ConsentCookie::class),
-            service('atriametal_cookie_consent.manager.consent_record'),
+            service('atriadev_cookie_consent.manager.consent_record'),
             service('sylius.context.channel'),
         ])
         ->tag('controller.service_arguments')
@@ -53,15 +53,15 @@ return static function (ContainerConfigurator $container): void {
             service(ConsentCookie::class),
             service('request_stack'),
             service('router'),
-            param('atriametal_cookie_consent.privacy_policy.route'),
-            param('atriametal_cookie_consent.privacy_policy.parameters'),
-            param('atriametal_cookie_consent.google_consent_mode.signals'),
+            param('atriadev_cookie_consent.privacy_policy.route'),
+            param('atriadev_cookie_consent.privacy_policy.parameters'),
+            param('atriadev_cookie_consent.google_consent_mode.signals'),
         ])
         ->tag('twig.extension')
     ;
 
     $services->set(PurgeConsentRecordsCommand::class)
-        ->args([service('atriametal_cookie_consent.repository.consent_record'), param('atriametal_cookie_consent.records.retention')])
+        ->args([service('atriadev_cookie_consent.repository.consent_record'), param('atriadev_cookie_consent.records.retention')])
         ->tag('console.command')
     ;
 
