@@ -6,6 +6,8 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-03
+
 ### Fixed
 
 - The titles of the banner and of the preferences are paragraphs instead of `h2` headings. The banner is rendered at
@@ -35,6 +37,7 @@ All notable changes to this project are documented in this file. The format is b
 - Translations in English, French and German.
 - Support of Sylius 1.14 and 2.x.
 
-[Unreleased]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/atriametal/sylius-cookie-consent-plugin/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/atriametal/sylius-cookie-consent-plugin/releases/tag/v0.1.0
